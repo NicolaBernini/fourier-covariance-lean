@@ -1,0 +1,12 @@
+import FourierCovariance
+
+#print axioms FourierCovariance.fejerWeight_nonneg
+#print axioms FourierCovariance.coefficient_neg
+#print axioms FourierCovariance.integratedCovariance_apply
+#print axioms FourierCovariance.integratedCovariance_posSemidef
+#print axioms FourierCovariance.asynchronous_panel_posSemidef
+#print axioms FourierCovariance.quarterKernel_values
+#print axioms FourierCovariance.quarterKernel_eq_cos
+#print axioms FourierCovariance.mixedCovariance_entries
+#print axioms FourierCovariance.mixedCovariance_negative_variance
+#print axioms FourierCovariance.mixedCovariance_not_posSemidef

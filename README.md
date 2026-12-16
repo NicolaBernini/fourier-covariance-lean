@@ -1,2 +1,53 @@
-# fourier-covariance-lean
-For fourier-covariance-lean Project
+# Fourier covariance in Lean
+
+A finite-sample formalization inspired by Sanfelici and Toscano,
+[The Fourier–Malliavin Volatility (FMVol) MATLAB library](https://arxiv.org/abs/2402.00172)
+(2024), Eq. (10), Eq. (13), and §4.2
+([publisher DOI](https://doi.org/10.1016/j.matcom.2024.07.003)).
+The PSD property is known; this project formalizes the finite-sample algebra
+and tests a nearby variant.
+
+## The guarantee
+
+Each asset supplies its own finite grid of observations and real increments.
+With a common Fourier cutoff and shared nonnegative normalized Fejér weights,
+the real integrated covariance matrix is positive semidefinite. At each
+frequency, the real part of the outer product is the sum of the Gram matrices
+of the real and imaginary features. Every real portfolio therefore has
+nonnegative estimated variance. The code absorbs the two factors of `1/T`
+from Eq. (10) into the `T²` normalization in Eq. (13).
+
+## What can break it
+
+Take a time horizon T > 0 and three assets with one nonzero increment of size
+1 each, at left timestamps 0, 0, and T/4. Zero increments may pad each grid.
+The normalized Fejér kernel equals 1 at lag zero, 1/2 at ±T/4 for cutoff 1,
+and 0 at ±T/4 for cutoff 3. Use cutoff 3 only for the second–third pair and
+cutoff 1 everywhere else. The resulting symmetric matrix is
+
+```text
+1   1  1/2
+1   1   0
+1/2 0   1
+```
+
+All three two-asset principal blocks are PSD, but weights `(-2, 2, 1)`
+give an exact quadratic form of `-1`. The rational quarter-turn calculation
+is checked by Lean. The variant is not the documented
+[`FM_cov_matrix`](https://rosa.unipr.it/fsda/FM_cov_matrix.html), which takes a
+single cutoff. This counterexample does not rule out every method that adapts
+its frequencies to different assets.
+
+## Build and scope
+
+```sh
+lake exe cache get Mathlib.Algebra.Order.Star.Real Mathlib.Algebra.Order.Star.Rat \
+  Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic Mathlib.LinearAlgebra.Matrix.PosDef \
+  Mathlib.LinearAlgebra.Matrix.Notation
+lake build
+lake env lean Checks.lean
+```
+
+This checks exact arithmetic. It does not certify the MATLAB implementation,
+floating-point rounding, stochastic consistency, finite-sample statistical
+accuracy, or the instantaneous covariance estimator.
