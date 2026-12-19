@@ -91,4 +91,52 @@ theorem mixedCovariance_not_posSemidef : ¬ mixedCovariance.PosSemidef := by
   rw [mixedCovariance_negative_variance] at hn
   norm_num at hn
 
+
+/-- Both assets have four increments of size 1/4, one at each quarter turn.
+Use each asset's own cutoff on the diagonal and their minimum off diagonal. -/
+def normalizedMinCovariance : Matrix (Fin 2) (Fin 2) ℚ :=
+  fun a b =>
+    let cutoff : Fin 2 → ℕ := ![1, 3]
+    (1 / 16) * ∑ i : Fin 4, ∑ j : Fin 4,
+      quarterKernel (min (cutoff a) (cutoff b)) ((j.val : ℤ) - (i.val : ℤ))
+
+theorem normalizedMinCovariance_entries :
+    normalizedMinCovariance = !![1 / 2, 1 / 2; 1 / 2, 1 / 4] := by
+  ext a b
+  obtain ⟨h10, h11, h1n1, h31, h3n1⟩ := quarterKernel_values
+  have h12 : quarterKernel 1 2 = 0 := by
+    norm_num [quarterKernel, fejerWeight, frequency, quarterCos, Fin.sum_univ_succ]
+  have h1n2 : quarterKernel 1 (-2) = 0 := by
+    norm_num [quarterKernel, fejerWeight, frequency, quarterCos, Fin.sum_univ_succ]
+  have h13 : quarterKernel 1 3 = 1 / 2 := by
+    norm_num [quarterKernel, fejerWeight, frequency, quarterCos, Fin.sum_univ_succ]
+  have h1n3 : quarterKernel 1 (-3) = 1 / 2 := by
+    norm_num [quarterKernel, fejerWeight, frequency, quarterCos, Fin.sum_univ_succ]
+  have h30 : quarterKernel 3 0 = 1 := by
+    norm_num [quarterKernel, fejerWeight, frequency, quarterCos, Fin.sum_univ_succ]
+  have h32 : quarterKernel 3 2 = 0 := by
+    norm_num [quarterKernel, fejerWeight, frequency, quarterCos, Fin.sum_univ_succ]
+  have h3n2 : quarterKernel 3 (-2) = 0 := by
+    norm_num [quarterKernel, fejerWeight, frequency, quarterCos, Fin.sum_univ_succ]
+  have h33 : quarterKernel 3 3 = 0 := by
+    norm_num [quarterKernel, fejerWeight, frequency, quarterCos, Fin.sum_univ_succ]
+  have h3n3 : quarterKernel 3 (-3) = 0 := by
+    norm_num [quarterKernel, fejerWeight, frequency, quarterCos, Fin.sum_univ_succ]
+  fin_cases a <;> fin_cases b <;>
+    norm_num [normalizedMinCovariance, Fin.sum_univ_succ, Nat.min_def,
+      h10, h11, h1n1, h12, h1n2, h13, h1n3, h30, h31, h3n1, h32, h3n2, h33, h3n3]
+
+/-- Two identical series can acquire a strictly negative spread variance. -/
+theorem normalizedMinCovariance_negative_variance :
+    dotProduct (star (![1, -1] : Fin 2 → ℚ))
+      (normalizedMinCovariance.mulVec ![1, -1]) = -1 / 4 := by
+  rw [normalizedMinCovariance_entries]
+  norm_num [dotProduct, Matrix.mulVec, Fin.sum_univ_succ]
+
+theorem normalizedMinCovariance_not_posSemidef : ¬ normalizedMinCovariance.PosSemidef := by
+  intro h
+  have hn := h.dotProduct_mulVec_nonneg (![1, -1] : Fin 2 → ℚ)
+  rw [normalizedMinCovariance_negative_variance] at hn
+  norm_num at hn
+
 end FourierCovariance

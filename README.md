@@ -38,6 +38,24 @@ is checked by Lean. The variant is not the documented
 single cutoff. This counterexample does not rule out every method that adapts
 its frequencies to different assets.
 
+## Why a shared weight can be forced
+
+`noGo_common_weight` proves that if every frequency's weight matrix is
+PSD and every entry sums to one across frequencies, every weight matrix
+is a nonnegative multiple of the all-ones matrix. This is a finite
+algebraic statement, not an asymptotic unbiasedness result. It does not
+rule out heterogeneous cutoffs that relax entrywise normalization or
+enforce PSD by a different mechanism.
+
+The separate `normalizedMinCovariance` fixture uses identical series
+with four quarter-turn increments of size 1/4. The diagonal cutoffs
+are 1 and 3, and the off-diagonal cutoff is their minimum, 1.
+The normalized estimate is `[[1/2, 1/2], [1/2, 1/4]]`; the spread
+`(1, -1)` has variance `-1/4`. Unlike the three-asset example above,
+this checks a specific rule that ties the off-diagonal cutoff to the
+diagonal cutoffs.
+
+
 ## Build and scope
 
 ```sh

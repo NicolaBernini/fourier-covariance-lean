@@ -17,7 +17,7 @@ jobs:
           use-github-cache: false
       - name: Fetch cached imports and check proofs
         run: |
-          mapfile -t imports < <(awk '/^(public )?import Mathlib\./ {print $NF}' FourierCovariance/Integrated.lean FourierCovariance/MixedCutoff.lean Checks.lean)
+          mapfile -t imports < <(awk '/^(public )?import Mathlib\./ {print $NF}' FourierCovariance/*.lean Checks.lean)
           lake exe cache get "${imports[@]}"
           lake build
           lake env lean Checks.lean

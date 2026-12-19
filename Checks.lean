@@ -10,3 +10,7 @@ import FourierCovariance
 #print axioms FourierCovariance.mixedCovariance_entries
 #print axioms FourierCovariance.mixedCovariance_negative_variance
 #print axioms FourierCovariance.mixedCovariance_not_posSemidef
+#print axioms FourierCovariance.noGo_common_weight
+#print axioms FourierCovariance.normalizedMinCovariance_entries
+#print axioms FourierCovariance.normalizedMinCovariance_negative_variance
+#print axioms FourierCovariance.normalizedMinCovariance_not_posSemidef
