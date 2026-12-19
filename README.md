@@ -56,12 +56,27 @@ this checks a specific rule that ties the off-diagonal cutoff to the
 diagonal cutoffs.
 
 
+## Quantitative rigidity
+
+For PSD frequency weights with unit diagonal masses, let `rho` be the
+sum of the weights for one pair. The summed quadratic spread equals
+`2(1 - rho)` (`quadratic_gap_eq`), so `rho <= 1`.
+
+If the first asset has no diagonal weight outside a band, the second
+asset's diagonal mass `epsilon` outside that band satisfies
+`epsilon <= 1 - rho^2 <= 2(1 - rho)` (`tail_mass_le_gap` and
+`tail_mass_le_twice_gap`). This is a restriction on normalized,
+frequency-wise PSD weights, not a statistical consistency result.
+The exact two-slot fixtures in `Checks.lean` attain the squared bound
+with `rho = +/-3/4` and `epsilon = 7/16`.
+
 ## Build and scope
 
 ```sh
 lake exe cache get Mathlib.Algebra.Order.Star.Real Mathlib.Algebra.Order.Star.Rat \
   Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic Mathlib.LinearAlgebra.Matrix.PosDef \
-  Mathlib.LinearAlgebra.Matrix.Notation
+  Mathlib.LinearAlgebra.Matrix.Notation Mathlib.Tactic.FinCases \
+  Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
 lake build
 lake env lean Checks.lean
 ```
