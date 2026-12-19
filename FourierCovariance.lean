@@ -4,3 +4,4 @@ public import FourierCovariance.Integrated
 public import FourierCovariance.MixedCutoff
 public import FourierCovariance.WeightNormalization
 public import FourierCovariance.NestedCutoff
+public import FourierCovariance.CoreTail

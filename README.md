@@ -101,3 +101,14 @@ exactly at its own cutoff. For cutoffs 1 and 3 the off-diagonal multiplier is
 1/sqrt(2), relative to the common-cutoff-1 estimate for that pair. This relaxes
 pairwise unit normalization; it is not a statistical accuracy guarantee or
 a uniform multiplier relative to an arbitrary pairwise-cutoff estimator.
+
+## Core + tail benchmark
+
+`CoreTail.lean` mixes the common-cutoff covariance at N₀ with the nested
+matrix at weight λ. It proves PSD for λ in [0,1], the exact entry and diagonal
+formulas (when M bounds each asset cutoff), and both endpoint identities.
+The diagonal weight mass remains 1, but the diagonal **value** is a mixture
+of the two variances, not the original individual variance in general.
+Pair weight mass lies in [1−λ, 1]; this is not a bound on covariance error.
+The checks include an exact unequal-cutoff example. No stochastic consistency
+or microstructure-noise result is asserted.

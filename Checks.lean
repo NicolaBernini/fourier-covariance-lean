@@ -61,3 +61,49 @@ private theorem sharpTail (x : ℝ) (hx : x ^ 2 = 9/16) :
 
 example := sharpTail (3/4) (by norm_num)
 example := sharpTail (-(3/4)) (by norm_num)
+
+#print axioms FourierCovariance.coreTailCovariance_posSemidef
+#print axioms FourierCovariance.coreTailWeightMass_diag
+#print axioms FourierCovariance.coreTailWeightMass_bounds
+#print axioms FourierCovariance.coreTailCovariance_apply
+#print axioms FourierCovariance.coreTailCovariance_diag
+#print axioms FourierCovariance.coreTailCovariance_zero
+#print axioms FourierCovariance.coreTailCovariance_one
+
+section CoreTailChecks
+open FourierCovariance
+
+private def a3Cutoff (i : Fin 2) : ℕ := if i = 0 then 0 else 3
+
+private noncomputable def a3Coefficients (_ : Fin 2) (k : ℤ) : ℂ :=
+  if k = 0 then 1 else 0
+
+private theorem a3Sqrt : Real.sqrt (4 : ℝ) = 2 := by
+  rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+
+example : coreTailWeightMass a3Cutoff (1/2) 0 1 = 3/4 := by
+  norm_num [coreTailWeightMass, a3Cutoff, a3Sqrt]
+
+private theorem a3Core (a b : Fin 2) : integratedCovariance 0 a3Coefficients a b = 1 := by
+  norm_num [integratedCovariance, a3Coefficients, fejerWeight, frequency,
+    Fin.sum_univ_succ, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+
+private theorem a3Individual (a b : Fin 2) :
+    integratedCovariance 3 a3Coefficients a b = 1/4 := by
+  norm_num [integratedCovariance, a3Coefficients, fejerWeight, frequency,
+    Fin.sum_univ_succ, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+
+private theorem a3Bound : ∀ i, a3Cutoff i ≤ 3 := by
+  intro i
+  fin_cases i <;> decide
+
+example : coreTailCovariance 3 0 a3Cutoff (1/2) a3Coefficients 0 1 = 3/4 := by
+  rw [coreTailCovariance_apply 3 0 _ _ _ a3Bound]
+  norm_num [a3Cutoff, a3Core, a3Sqrt]
+
+-- The cutoff-3 asset's nested diagonal is 1/4, while the mixture is 5/8.
+example : coreTailCovariance 3 0 a3Cutoff (1/2) a3Coefficients 1 1 = 5/8 := by
+  rw [coreTailCovariance_diag 3 0 _ _ _ a3Bound]
+  norm_num [a3Cutoff, a3Core, a3Individual]
+
+end CoreTailChecks
