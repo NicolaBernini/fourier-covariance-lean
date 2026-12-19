@@ -14,3 +14,7 @@ import FourierCovariance
 #print axioms FourierCovariance.normalizedMinCovariance_entries
 #print axioms FourierCovariance.normalizedMinCovariance_negative_variance
 #print axioms FourierCovariance.normalizedMinCovariance_not_posSemidef
+#print axioms FourierCovariance.nestedCovariance_posSemidef
+#print axioms FourierCovariance.nestedCovariance_apply
+#print axioms FourierCovariance.nestedCovariance_diag
+#print axioms FourierCovariance.nestedCovariance_common

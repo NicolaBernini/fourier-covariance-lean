@@ -69,3 +69,20 @@ lake env lean Checks.lean
 This checks exact arithmetic. It does not certify the MATLAB implementation,
 floating-point rounding, stochastic consistency, finite-sample statistical
 accuracy, or the instantaneous covariance estimator.
+
+## A positive construction: nested cutoffs
+
+For each frequency k, use the unnormalized triangular weight at the smaller
+of the two asset cutoffs. The nonnegative differences between successive
+cutoffs let us write this as a sum of Gram matrices, each restricted to the
+assets with cutoff at least that level. Scale the features of asset a by
+1/sqrt(N_a + 1). The resulting matrix is positive semidefinite for arbitrary
+complex Fourier coefficients (`nestedCovariance_posSemidef`).
+
+`nestedCovariance_apply` identifies each entry as the existing FMVol estimate
+at min(N_a, N_b) times sqrt((min(N_a, N_b) + 1)/(max(N_a, N_b) + 1)).
+In particular, `nestedCovariance_diag` preserves each marginal variance
+exactly at its own cutoff. For cutoffs 1 and 3 the off-diagonal multiplier is
+1/sqrt(2), relative to the common-cutoff-1 estimate for that pair. This relaxes
+pairwise unit normalization; it is not a statistical accuracy guarantee or
+a uniform multiplier relative to an arbitrary pairwise-cutoff estimator.

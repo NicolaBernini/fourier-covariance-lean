@@ -67,7 +67,8 @@ noncomputable def integratedCovariance {ι : Type*} (N : ℕ)
   ∑ j : Fin (2 * N + 1), ((fejerWeight N j : ℚ) : ℝ) •
     Matrix.of (fun a b : ι => (c a (frequency N j) * conj (c b (frequency N j))).re)
 
-private theorem gram_re_posSemidef {ι : Type*} (c : ι → ℂ) :
+/-- The real part of a complex outer product is a real Gram matrix. -/
+theorem gram_re_posSemidef {ι : Type*} (c : ι → ℂ) :
     (Matrix.of (fun a b : ι => (c a * conj (c b)).re)).PosSemidef := by
   let R : Matrix ι Unit ℝ := fun a _ => (c a).re
   let I : Matrix ι Unit ℝ := fun a _ => (c a).im
